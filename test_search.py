@@ -17,7 +17,6 @@ def testemptyresponse():
     raw = {}
     result = parse_results(raw)
     assert result == []
-
 def testerror():
     raw = {"error": "Invalid API key."}
     with pytest.raises(ValueError):
