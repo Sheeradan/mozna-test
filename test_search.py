@@ -1,9 +1,6 @@
 import pytest
-
 from search import parse_results
-
-
-def test_parse_keeps_only_four_keys():
+def test4keys():
     raw = {
         "organic_results": [
             {"position": 1, "title": "GitHub", "link": "https://github.com",
@@ -16,12 +13,12 @@ def test_parse_keeps_only_four_keys():
          "link": "https://github.com", "snippet": "Text"}
     ]
 
-def test_parse_empty_response():
+def testemptyresponse():
     raw = {}
     result = parse_results(raw)
     assert result == []
 
-def test_parse_raises_on_error():
+def testerror():
     raw = {"error": "Invalid API key."}
     with pytest.raises(ValueError):
         parse_results(raw)
